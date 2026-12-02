@@ -23,7 +23,14 @@ export const editor_wysywig_mceDefinition = {
     },
     serviceType:   'content',
     schemaVersion: 1,
-    version:       '1.1.3',
+    version:       '1.2.0',
+    // Plan architektura-jadra/17 stage 4: a module with its own main view has the AI assistant in its chat
+    // window, so it depends on AI — the one fact the platform reads to show the module's AI tabs.
+    dependencies: [
+        { module: 'ai', optional: true,
+          reason: 'The module has the AI assistant in its chat window and AI panels in its settings.',
+          fallback: 'Without AI the assistant and the AI tabs are hidden — the module screens keep working.' },
+    ],
     icon:          'Box',
 
     description: `Reusable WYSIWYG editor slot module powered by TinyMCE hosted on Quanti CDN (R2). This module provides
